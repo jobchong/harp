@@ -65,11 +65,11 @@ emacs -Q -batch -L . -l harp-test.el --eval "(ert-run-tests-batch-and-exit 'test
 - File pane auto-updates via `harp-file-display-hook` when tools access files
 - All interaction happens in chat buffer (no minibuffer) - RET sends, y/n approves
 
-## Autonomy loop expectations
+## Work expectations
 
 - **Mode**: Work mostly autonomously. Only ask when a shell command or URL needs permission; do not spend time on workarounds.
-- **Loop**: Identify a concrete product improvement, implement it, review output, add tests, commit, then immediately move to the next improvement.
-- **Commits**: Commit after each improvement loop so changes are easy to revert. Use concise conventional commit messages (e.g., `fix: ...`, `feat: ...`).
+- **Scope**: Do the task that was asked, review the output, and add tests. List other improvements you notice at the end instead of starting them.
+- **Commits**: Commit each finished change separately so it is easy to revert. Use concise conventional commit messages (e.g., `fix: ...`, `feat: ...`).
 - **Libraries**: It's OK to introduce external libraries if they clearly improve readability or maintainability; prefer to do so when it meaningfully simplifies custom code.
 - **Compilation**: Ensure byte-compilation succeeds after each code change.
 - **Compilation command**: After each code change, run `emacs -Q -batch -L . -f batch-byte-compile *.el`.
